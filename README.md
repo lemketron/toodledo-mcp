@@ -183,6 +183,13 @@ src/
     └── gtd-tools.ts    # 3 GTD workflow MCP tools
 ```
 
+## Troubleshooting
+
+- If you see `TypeError: fetch failed` or `getaddrinfo ENOTFOUND api.toodledo.com`, treat it as a runtime connectivity problem first. In practice, the process may be losing DNS, proxy, or other inherited environment settings even when the host itself can reach Toodledo.
+- If access suddenly stops after a period of normal use, check token freshness. An expired access token should usually recover through the refresh token automatically; re-run `npm run setup` only if the refresh flow itself fails.
+- If one launch path works and another does not, compare the full process environment, not just `PATH`. Wrapper scripts that rebuild only a minimal environment can behave differently from a direct Node invocation.
+- When diagnosing a breakage, a direct Node run and the MCP server wrapper are useful comparison points. If direct calls succeed but the wrapper fails, the issue is usually in process startup or environment inheritance rather than the Toodledo API itself.
+
 ## Environment Variables
 
 | Variable | Description | Default |
